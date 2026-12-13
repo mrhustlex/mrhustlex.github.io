@@ -1,156 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="images/logo.png">
-
-    <title>Watch - Mr Hustle X</title>
-    <meta name="description" content="Personal page for pasting a YouTube link and playing it in YouTube's official player.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://mrhustlex.github.io/watch.html">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-gray-50 text-gray-900">
-
-    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="index.html" class="flex items-center space-x-2">
-                    <img src="images/logo.png" alt="Logo" class="h-8 w-8 rounded">
-                    <span class="text-xl font-bold text-gray-900">Mr Hustle X</span>
-                </a>
-                <div class="flex items-center space-x-6">
-                    <a href="index.html#about" class="text-gray-600 hover:text-gray-900 transition text-sm font-medium">About</a>
-                    <a href="index.html#projects" class="text-gray-600 hover:text-gray-900 transition text-sm font-medium">Projects</a>
-                    <a href="index.html#skills" class="text-gray-600 hover:text-gray-900 transition text-sm font-medium">Skills</a>
-                    <a href="watch.html" class="text-gray-900 text-sm font-medium" aria-current="page">Watch</a>
-                    <a href="https://github.com/mrhustlex" target="_blank" class="text-gray-600 hover:text-gray-900 transition">
-                        <i class="fab fa-github text-xl"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-        <h1 class="text-3xl font-bold mb-2">Watch</h1>
-        <p class="text-sm leading-relaxed mb-6 border border-gray-200 bg-white rounded-lg px-4 py-3 text-gray-600">
-            <strong class="text-gray-900">Disclaimer.</strong>
-            Personal experiment, not a product and not for profit. Not affiliated with, endorsed by, or sponsored by YouTube or Google.
-            YouTube is a trademark of Google. Paste a link and it plays in YouTube's official player.
-            YouTube's terms apply, YouTube can still show ads, and this page does not search YouTube or change the player.
-        </p>
-
-        <form id="finder" class="flex flex-col sm:flex-row gap-2 mb-3">
-            <label class="sr-only" for="query">YouTube link</label>
-            <input id="query" type="text" required placeholder="https://www.youtube.com/watch?v=..."
-                class="flex-1 border border-gray-300 rounded-lg px-3 py-2 bg-white">
-            <button type="submit" class="bg-gray-900 text-white rounded-lg px-4 py-2 font-medium">Play</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Freemium Tube</title>
+    <link rel="icon" href="watch-favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="watch.css" />
+  </head>
+  <body>
+    <div class="chrome">
+      <header class="topbar">
+        <h1>
+          <button id="home-link" type="button">Freemium Tube</button>
+          <a class="site-link" href="index.html">Site</a>
+        </h1>
+        <form id="finder" class="finder">
+          <label class="sr" for="query">Search</label>
+          <input id="query" name="q" type="search" placeholder="Link or search item" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" required />
+          <button type="submit">Search</button>
+          <div id="suggest" class="suggest" role="listbox" hidden></div>
         </form>
-        <p id="message" class="text-sm text-red-700 min-h-[1.25rem] mb-4" role="status"></p>
+        <button id="theme" class="theme" type="button" aria-pressed="false">Dark</button>
+        <div class="tools">
+          <div class="chips" role="group" aria-label="Topics">
+            <button type="button" data-chip="music">Music</button>
+            <button type="button" data-chip="news">News</button>
+            <button type="button" data-chip="gaming">Games</button>
+            <button type="button" data-chip="podcast">Talk</button>
+          </div>
+          <label class="auto-next">
+            <input id="auto-next" type="checkbox" checked />
+            Autoplay next
+          </label>
+          <label class="auto-next">
+            <input id="incognito" type="checkbox" />
+            Incognito
+          </label>
+        </div>
+      </header>
 
-        <section id="stage" hidden>
-            <div class="bg-black rounded-lg overflow-hidden aspect-video">
-                <iframe id="player" title="YouTube video" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <section id="stage" class="stage" hidden>
+        <div class="dock-bar">
+          <p id="dock-title"></p>
+          <button id="expand" type="button">Enlarge</button>
+        </div>
+        <div class="watch">
+          <div class="watch-main">
+            <div class="frame">
+              <div id="player"></div>
             </div>
-            <a id="youtube-link" class="inline-block mt-3 text-sm text-blue-700 hover:underline" target="_blank" rel="noopener">Open on YouTube</a>
-        </section>
-
-        <section class="mt-8">
-            <div class="flex items-center justify-between mb-2">
-                <h2 class="font-semibold">On this browser</h2>
-                <button id="clear" type="button" class="text-sm text-gray-500 hover:text-gray-900">Clear</button>
+            <div class="now">
+              <h2 id="title">Video</h2>
+              <p id="author"></p>
             </div>
-            <ul id="history" class="space-y-1 text-sm"></ul>
+          </div>
+          <section class="queue" aria-labelledby="up-next">
+            <h2 id="up-next">Related</h2>
+            <div id="related"></div>
+          </section>
+        </div>
+      </section>
+      <div id="below-player"></div>
+
+    <p id="status" class="status" role="status"></p>
+
+    <div class="workspace">
+      <section id="catalog" class="catalog">
+        <div id="home" class="home"></div>
+        <div id="search-view" hidden>
+          <h2 id="results-heading">Results</h2>
+          <div id="results"></div>
+          <div class="pager">
+            <button id="prev-page" type="button" hidden>Previous</button>
+            <span id="page-label"></span>
+            <button id="next-page" type="button" hidden>Next</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="history-block" aria-labelledby="history-label">
+          <div class="row-head">
+            <h2 id="history-label">History</h2>
+            <button id="clear-history" type="button">Clear</button>
+          </div>
+          <div id="history"></div>
         </section>
-    </main>
+      </aside>
+    </div>
+    <footer class="disclaimer">
+      <p><strong>Disclaimer.</strong> Personal experiment, not a product and not for profit. Not affiliated with YouTube or Google. Videos play in YouTube's player under YouTube's terms, and YouTube can still show ads. This page does not block ads. Paste a link to play it. Search and related videos stay on the local app.</p>
+    </footer>
+    </div>
 
-    <script>
-        const query = document.querySelector("#query");
-        const message = document.querySelector("#message");
-        const stage = document.querySelector("#stage");
-        const player = document.querySelector("#player");
-        const youtubeLink = document.querySelector("#youtube-link");
-        const historyList = document.querySelector("#history");
-        const KEY = "mrhustlex-watch";
-        const ID = /^[a-zA-Z0-9_-]{11}$/;
-
-        function videoId(input) {
-            const raw = input.trim();
-            if (ID.test(raw)) return raw;
-            let url;
-            try { url = new URL(raw); } catch { return null; }
-            const host = url.hostname.replace(/^www\./, "");
-            const known = host === "youtu.be" || host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtube-nocookie.com";
-            if (!known) return null;
-            if (host === "youtu.be") {
-                const id = url.pathname.split("/").filter(Boolean)[0] || "";
-                return ID.test(id) ? id : null;
-            }
-            const watchId = url.searchParams.get("v") || "";
-            if (ID.test(watchId)) return watchId;
-            const parts = url.pathname.split("/").filter(Boolean);
-            if (parts.length >= 2 && ["embed", "shorts", "live", "v"].includes(parts[0]) && ID.test(parts[1])) return parts[1];
-            return null;
-        }
-
-        function readHistory() {
-            try {
-                const items = JSON.parse(localStorage.getItem(KEY) || "[]");
-                return Array.isArray(items) ? items : [];
-            } catch { return []; }
-        }
-
-        function renderHistory() {
-            const items = readHistory();
-            historyList.replaceChildren();
-            if (!items.length) {
-                const empty = document.createElement("li");
-                empty.className = "text-gray-400";
-                empty.textContent = "No links yet.";
-                historyList.append(empty);
-                return;
-            }
-            for (const item of items) {
-                const li = document.createElement("li");
-                const button = document.createElement("button");
-                button.type = "button";
-                button.className = "text-left text-gray-700 hover:text-gray-900";
-                button.textContent = item;
-                button.addEventListener("click", () => play(item));
-                li.append(button);
-                historyList.append(li);
-            }
-        }
-
-        function play(input) {
-            const id = videoId(input);
-            if (!id) {
-                message.textContent = "Paste a YouTube link or an 11-character video id.";
-                return;
-            }
-            message.textContent = "";
-            const watchUrl = "https://www.youtube.com/watch?v=" + id;
-            player.src = "https://www.youtube.com/embed/" + id;
-            youtubeLink.href = watchUrl;
-            stage.hidden = false;
-            const next = [watchUrl, ...readHistory().filter((item) => item !== watchUrl)].slice(0, 12);
-            localStorage.setItem(KEY, JSON.stringify(next));
-            renderHistory();
-        }
-
-        document.querySelector("#finder").addEventListener("submit", (event) => {
-            event.preventDefault();
-            play(query.value);
-        });
-        document.querySelector("#clear").addEventListener("click", () => {
-            localStorage.removeItem(KEY);
-            renderHistory();
-        });
-        renderHistory();
-    </script>
-</body>
+    <script src="watch.js" type="module"></script>
+  </body>
 </html>
