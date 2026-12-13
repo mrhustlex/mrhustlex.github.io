@@ -16,8 +16,15 @@ This repository serves as a central hub for Open Claw Bot recipes - step-by-step
 │   ├── ai-cv-generator.html       # Interactive tool
 │   └── yahoo-finance-downloader.html  # Step-by-step recipe
 ├── about.html                      # About the creator
+├── watch.html                      # Paste a YouTube link into the official player
 └── README.md
 ```
+
+## Disclaimer
+
+`watch.html` is a personal experiment, not a product and not for profit. It is not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+
+The page only embeds YouTube's official player. YouTube's terms of service apply. YouTube can still show ads. The page does not search YouTube, does not block ads, and does not modify the player.
 
 ## Adding New Recipes
 
